@@ -87,14 +87,42 @@ def info_treno():
 
     
  
-    try:
+    #try:
         #treno = "21845"  # Sostituisci con un numero di treno attivo
-        stato = get_stato_treno(treno)
+    stato = get_stato_treno(treno)
 
-        if not stato:
-           return f"Nessun dato trovato per il treno {treno}."
-        else:
-            
+    if not stato:
+       return f"Nessun dato trovato per il treno {treno}."
+    else:
+        js_treno = {'alertRitardo': f'{stato.get("alertRitardo")} -> True/False indica se per quel treno è attivo un avviso di criticità o anomalia legato al ritardo',
+                    'arrivato': f'{stato.get("arrivato")} -> True/False indica se il treno ha completato la corsa raggiungendo la stazione di destinazione finale.',
+                    'binarioEffettivoPartenzaDescrizione': f'{stato.get("binarioEffettivoPartenzaDescrizione")} ->',
+                    'binarioProgrammatoPartenzaDescrizione':f'{stato.get("binarioProgrammatoPartenzaDescrizione")} -> Il valore leggibile all utente (es. "1", "2 Tronco", "5 Est"), quello che normalmente viene mostrato sul tabellone o nella scheda del treno',
+                    'binarioProgrammatoArrivoDescrizione':f'{stato.get("binarioProgrammatoArrivoDescrizione")} -> Il valore leggibile all utente (es. "1", "2 Tronco", "5 Est"), quello che normalmente viene mostrato sul tabellone o nella scheda del treno',
+                    'binarioEffettivoArrivoDescrizione': f'{stato.get("binarioEffettivoArrivoDescrizione")} -> Il valore leggibile all utente (es. "1", "2 Tronco", "5 Est"), quello che normalmente viene mostrato sul tabellone o nella scheda del treno',
+                    'cambiNumero': f'{stato.get("cambiNumero")} -> elenca eventuali variazioni o sdoppiamenti del numero del treno lungo il percorso.',
+                    'categoria' : f'{stato.get("categoria")} ->"REG", che sta per Regionale). Altri codici tipici nel sistema sono ad esempio "RV" (Regionale Veloce), "IC" (Intercity), "FR" (Frecciarossa), "FA" (Frecciargento), "FB" (Frecciabianca) o "EC" (Eurocity)',
+                    'circolante' : f'{stato.get("circolante")} -> se il treno risulta attivo in circolazione (ovvero inserito e valido nell esercizio del giorno/data di riferimento, non soppresso o non circolante in quella giornata).',
+                    #'compDurata':f'compDurata: {dati.get("compDurata")} ->'
+                    #'compInStazioneArrivo':f'compInStazioneArrivo: {dati.get("compInStazioneArrivo") -> Array collegato allo stato "in stazione" in arrivo'
+                    #'compInStazionePartenza':f'compInStazionePartenza: {dati.get("compInStazionePartenza") -> Array collegato allo stato "in stazione" in partenza'
+                    #'compOraUltimoRilevamento': f'compOraUltimoRilevamento: {dati.get("compOraUltimoRilevamento") ->',
+                    #'compOrarioPartenza': f'compOrarioPartenza: {dati.get("compOrarioPartenza") ->Orari in formato HH:MM mostrati per la corsa.',
+                    #'compOrarioArrivo': f'compOrarioArrivo: {dati.get("compOrarioArrivo") ->Orari in formato HH:MM mostrati per la corsa.',
+                    #'compOrientamento': f'compOrientamento: {dati.get("compOrientamento")[0] ->',
+                    #'compRitardo': f'compRitardo: {dati.get("compRitardo")[0] ->',
+                    #'compRitardoAndamento':f'compRitardoAndamento:{dati.get("compRitardo")[0] -> ',
+                    #'compRitardoCorsaAttualizzataAndamento':f'compRitardoCorsaAttualizzataAndamento:{dati.get("compRitardoCorsaAttualizzataAndamento")[0] -> ',
+                    'dataPartenza' : f'{stato.get("dataPartenza")} -> Rappresenta la data di partenza della corsa in formato stringa timestamp con parte oraria azzerata (00:00:00.0),',
+                    'dataPartenzaTreno' : f' {stato.get("dataPartenzaTreno")} -> È la stessa data di riferimento espressa come epoch timestamp in millisecondi',
+                    'dataPartenzaTrenoAsDate' : f' {stato.get("dataPartenzaTrenoAsDate")} -> È la versione "pulita" in formato YYYY-MM-DD, già pronta per essere letta o salvata senza dover tagliare la parte oraria.',
+                    'descrizioneVCO' : f' {stato.get("descrizioneVCO")} -> spesso associata a Variazione Circolazione / Operativa o a specifiche comunicazioni/avvisi legati alla circolazione o al convoglio',
+
+}
+        
+        
+        
+        
 #             print(f"Treno {stato['numero_treno']} ({stato['origine']} -> {stato['destinazione']})")
 #             print(f"Ritardo attuale: {stato['ritardo_minuti']} min")
 #             print(f"Ultimo rilevamento: {stato['stazione_ultimo_rilevamento']} alle {stato['ora_ultimo_rilevamento']}")
@@ -103,10 +131,10 @@ def info_treno():
 #                         Ritardo attuale: {stato['ritardo_minuti']} min
 #                         Ultimo rilevamento: {stato['stazione_ultimo_rilevamento']} alle {stato['ora_ultimo_rilevamento']}
 # 
-# """
-            return stato        
-    except:
-        return f'{treno} - non trovato oggi'    
+# """##ritardo, arrivato, inStazione, provvedimenti, anormalita) per la logica principale.
+        return render_template('info.html', js_treno = js_treno)        
+    #except:
+        #return f'{treno} - non trovato oggi'    
     
     
 
@@ -115,4 +143,4 @@ if __name__ == "__main__":
         
 # if __name__ == "__main__":
     #WSGI .server .. localhost:8080
-    serve(app, host='0.0.0.0', port=5000, threads=100)
+    serve(app, host='0.0.0.0', port=5050, threads=100)
